@@ -1,0 +1,192 @@
+/* Global fix for scrollbars */
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: sans-serif;
+}
+
+/* Container to constrain width */
+.container {
+  max-width: 1100px; /* or 960px, or 80%, depending on your preference */
+  margin: 0 auto;     /* centers the container */
+  overflow: hidden;
+  padding: 0 15px;
+}
+
+/* Section styling */
+section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+  background-color: #fff;
+  position: relative;
+  
+}
+
+/* Carousel content width */
+.carousel-item {
+  width: 1100px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Card with soft rounded style */
+.slide-rounded {
+  height: 600px;
+  border-radius: 200px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* Columns behavior inside flex */
+.col-md-5,
+.col-md-7 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Text side */
+.col-md-5 {
+  background-color: #fff;
+  padding: 40px;
+  z-index: 2;
+}
+
+/* Video wrapper side */
+.col-md-7 {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Slanted shape */
+.video-wrapper {
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* Video fills space */
+.col-md-7 video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text color */
+.text-pink {
+  color: #d63384;
+}
+
+/* Button style */
+.btn-pink {
+  background-color: #d63384;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  transition: 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-pink:hover {
+  background-color: #c32c77;
+  transform: scale(1.05);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .slide-rounded {
+    flex-direction: column;
+    height: auto;
+    border-radius: 30px;
+  }
+
+  .col-md-5,
+  .col-md-7 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .col-md-7 {
+    height: 250px;
+  }
+
+  .video-wrapper {
+    clip-path: none;
+    border-radius: 0 0 30px 30px;
+  }
+}
+.section-title{
+  text-align: center;
+  position: relative;
+    margin: 30px auto 20px auto;
+    font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(to right, #f56eb3, #53b2e2);
+  z-index: 0;
+}
+
+  .option-card-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+    .option-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fixed-card-height {
+      height: 600px;
+    }
+    .card-img-top-container {
+      height: 470px;
+      overflow: hidden;
+    }
+    .card-img-top {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    .btn-pink {
+      background-color: #d63384;
+      color: white;
+    }
+    .btn-pink:hover {
+      background-color: #c61e70;
+    }
+    .heart-btn {
+      background: transparent;
+      border: 1px solid #ffffff;
+      color: #d63384;
+      font-size: 1.5rem;
+      border-radius: 5px;
+      padding: 4px 8px;
+    }
+    .pagination .page-link {
+      color: #d63384;
+    }
+    .pagination .active .page-link {
+      background-color: #d63384;
+      color: white;
+      border-color: #d63384;
+    }
