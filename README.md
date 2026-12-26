@@ -1,44 +1,67 @@
-# Rosa Bloom | Flower Shop
+# Rosa Bloom
 
-A web programming project by **Jana Tahayni and Yamama Sawalha**, 2024–2025. This local demo restores the PHP storefront from the original project files and a reconstructed database.
+A flower shop built with **PHP, MySQL, JavaScript and Bootstrap**. Customers can find a bouquet by color or occasion, save favorites and schedule delivery. Shop staff can review incoming orders and update their status.
 
-## Features
+[Storefront](#storefront) · [Admin dashboard](#admin-dashboard) · [Run locally](#run-locally) · [Database](#database)
 
-- Browse flowers by type and color, occasion collections, event decorations and vases.
-- Register, sign in, save favorites, change bag quantities and schedule a delivery.
-- Review orders, update their status, list customers and add or remove products from the admin dashboard.
+![Rosa Bloom storefront featuring floral table arrangements](docs/screenshots/decorations.png)
 
-## Run locally on Windows
+## Storefront
 
-1. Install XAMPP with PHP 8.2 or newer. Put this folder at C:\xampp\htdocs\rosa-bloom so index.php is directly inside it.
-2. Start Apache and MySQL from the XAMPP Control Panel.
-3. Open http://localhost/phpmyadmin/ and use Import at server level. Select database/rosa_bloom.sql and run it once. It creates rosa_bloom, six tables and 98 sample products. If you already have a database called rosa_bloom, back it up and use a separate instance or change the database name in both SQL and configuration before importing.
-4. Open http://localhost/rosa-bloom/ and use the profile icon to register. Use an internet connection for CDN resources. The PHP dependencies are included. Composer can restore them with composer install if vendor is missing.
+| Filter by flower and color | Browse by occasion |
+| --- | --- |
+| [![Pink flowers filtered by color](docs/screenshots/flowers.png)](docs/screenshots/flowers.png) | [![Collections for weddings, birthdays and other occasions](docs/screenshots/occasions.png)](docs/screenshots/occasions.png) |
+| **Sign in** | **Save favorites** |
+| [![Customer sign-in form](docs/screenshots/signin.png)](docs/screenshots/signin.png) | [![Saved products with shopping bag actions](docs/screenshots/favorites.png)](docs/screenshots/favorites.png) |
 
-### Admin access
+Customers can add items to the bag, change quantities and select a delivery date. PHP reads current prices from the database at checkout. A single transaction records the order and its items, deducts stock and clears the purchased items from the bag.
 
-Register a second demo account. In phpMyAdmin select rosa_bloom, open SQL and run the following after substituting the email of that account.
+## Admin dashboard
+
+![Product form and inventory table](docs/screenshots/products.png)
+
+Administrators can add products, remove products with no order history, view customers and mark orders as Pending, Completed or Cancelled.
+
+> Screenshots come from the original 2024–2025 project report. The restored demo uses a sample catalog. Prices, inventory and some controls differ from the screenshots.
+
+## Run locally
+
+1. Start Apache and MySQL in XAMPP with PHP 8.2 or newer, mysqli and mysqlnd.
+2. Place the project in `C:\xampp\htdocs\rosa-bloom`. Check that `index.php` sits directly inside that folder.
+3. Open [phpMyAdmin](http://localhost/phpmyadmin/) at server level. Import [database/rosa_bloom.sql](database/rosa_bloom.sql) once on a fresh setup. Back up any existing database named `rosa_bloom` first.
+4. Visit [localhost/rosa-bloom](http://localhost/rosa-bloom/) and create a test account. Internet access is needed for CDN assets. Run `composer install` if the vendor directory is missing.
+
+**Try the order flow.** Save a flower, add it to the bag and change its quantity. Refresh to check that the change persisted. Select a future delivery date and place the order. Use a second account to review it in the dashboard.
+
+<details>
+<summary>Set up an administrator and configure the local environment</summary>
+
+Register a second account. Select the `rosa_bloom` database and substitute the email of that account below.
 
 ```sql
 UPDATE customers SET is_admin = 1 WHERE email = 'admin@example.com';
 ```
 
-Sign out, then sign in again with the promoted account. No accounts or fixed passwords are shipped.
+Sign out and sign in again with the promoted account. No administrator password is bundled.
 
-### Configuration
+The local connection defaults to `127.0.0.1:3306`, user `root` and an empty password. Override these defaults through `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD`. Email recovery requires `SMTP_USER` and `SMTP_PASSWORD` for Gmail SMTP. Keep credentials outside version control.
 
-PHP uses mysqli with mysqlnd. Local defaults are 127.0.0.1, port 3306, database rosa_bloom, user root and an empty password for a default local XAMPP install. Override with DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD in the server environment. Use a dedicated database user outside local testing. Email recovery needs SMTP_USER and SMTP_PASSWORD for Gmail SMTP. Never commit credentials or real database exports.
+</details>
 
-## What was restored
+## Database
 
-The original SQL dump was unavailable. The schema follows the relationships on page 7 of the project report and the PHP queries. The catalog uses project photos paired with sample names, descriptions, prices and stock. No historical customers, favorites or orders were recovered.
+The schema was reconstructed from the report diagram and PHP queries. It includes **98 sample products** across flowers, occasions, decorations and vases, with no historical customer or order records.
 
-The demo standardizes image_url, customer_favorites and created_at, adds is_admin and protects admin routes. It reconnects favorites and bag updates, removes duplicate flower click handlers and calculates order totals from stored prices inside a database transaction.
+| Tables | Purpose |
+| --- | --- |
+| `customers`, `products` | Accounts, roles, catalog and stock |
+| `customer_favorites`, `customer_cart` | Saved products and quantities per account |
+| `orders`, `order_items` | Delivery details, order status, quantities and prices at checkout |
 
-## Limitations
+## Demo scope
 
-This is a local portfolio demo. Sales charts are illustrative. Customer records are read-only. Product editing is unavailable. Products with orders are protected against deletion. Cancelling changes the status only and does not replenish stock. Checkout records orders without processing payments. Use fictional customer details. Before public deployment review access controls, CSRF protection, session settings, output escaping, uploads, rate limits and mail recovery. GitHub Pages cannot run the PHP backend.
+Checkout records orders without taking payments. Customer records are read-only, product editing is unavailable and charts use illustrative data. Cancellation changes the order status without restoring stock. Use fictional customer details for testing. This local build needs a security review before public deployment.
 
-## Quick check
+## Authors
 
-Register and sign in, add one flower to favorites, add it to the bag, change its quantity and refresh. Choose a future delivery date and submit. Verify the order with the admin account. A blank catalog usually means the SQL import was skipped or the database settings differ.
+**Jana Tahayni** and **Yamama Sawalha** · Web Programming · 2024–2025
